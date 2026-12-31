@@ -117,6 +117,11 @@ const BANNED = [
   // The hedge form only, at the start of a sentence or as a one-word aside.
   // "Honestly, I think" is the tell. "answered honestly" is not.
   { re: /(?:^|[.!?]\s+|["\u201c]\s*)honestly[,?]/gim, msg: 'never claim to be honest. Say the thing instead.' },
+  // "MY ASK". Her instruction, 31 December 2026, after a draft to a colleague
+  // opened its request that way: "i never ever want to see those words again".
+  // A hard ban, unlike "the ask" below, which stays a warning because it is
+  // shorthand in code comments. Nobody writes "my ask" in a comment.
+  { re: /\bmy\s+asks?\b/gi, msg: 'never "my ask". Use the verb: "I am asking", or to one person, "Can you".' },
   { re: /\b(recognize|organiz(e|ed|ation)|color|behavior|analyze)\b/gi, msg: 'American spelling. British English throughout.' },
   { re: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, msg: 'emoji. Fine in chat, not in published writing.' },
 ];
